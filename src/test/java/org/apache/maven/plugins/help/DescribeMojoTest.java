@@ -49,6 +49,7 @@ import org.apache.maven.project.MavenProject;
 import org.eclipse.aether.RepositorySystem;
 import org.eclipse.aether.RepositorySystemSession;
 import org.eclipse.aether.repository.RemoteRepository;
+import org.eclipse.aether.resolution.ArtifactDescriptorRequest;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
@@ -441,8 +442,7 @@ class DescribeMojoTest {
         describePlugin.setAccessible(true);
         describePlugin.invoke(mojo, pd, new StringBuilder());
 
-        ArgumentCaptor<org.eclipse.aether.resolution.ArtifactDescriptorRequest> captor =
-                ArgumentCaptor.forClass(org.eclipse.aether.resolution.ArtifactDescriptorRequest.class);
+        ArgumentCaptor<ArtifactDescriptorRequest> captor = ArgumentCaptor.forClass(ArtifactDescriptorRequest.class);
         verify(repositorySystem).readArtifactDescriptor(any(), captor.capture());
         assertEquals(Collections.singletonList(pluginRepo), captor.getValue().getRepositories());
     }
