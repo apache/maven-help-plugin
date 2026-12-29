@@ -59,3 +59,5 @@ build; run `mvn spotless:apply` before you push. Pull request titles become entr
 
 See [helping with Maven](https://maven.apache.org/guides/development/guide-helping.html) for the wider project, and
 the [contributor license agreements](https://www.apache.org/licenses/#clas) if you plan to contribute regularly.
+
+See [AGENTS.md](AGENTS.md) for project-specific regression checks.
