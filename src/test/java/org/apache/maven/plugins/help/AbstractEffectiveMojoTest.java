@@ -35,4 +35,18 @@ class AbstractEffectiveMojoTest {
         assertTrue(formatted.contains("<org.mockito:mockito-core:jar>4.11.0</org.mockito:mockito-core:jar>"));
         assertEquals(1, formatted.split("<\\?xml", -1).length - 1);
     }
+
+    @Test
+    void prettyFormatAcceptsPrefixedElementsWithAttributes() {
+        String model = "<?xml version=\"1.0\"?><project><configuration>"
+                + "<ac:if xmlns:ac=\"antlib:net.sf.antcontrib\" value=\"a\">"
+                + "<ac:then><echo message=\"hello\"/></ac:then></ac:if>"
+                + "</configuration></project>";
+
+        String formatted = AbstractEffectiveMojo.prettyFormat(model, "UTF-8", true);
+        assertTrue(formatted.contains("<ac:if"));
+        assertTrue(formatted.contains("xmlns:ac=\"antlib:net.sf.antcontrib\""));
+        assertTrue(formatted.contains("</ac:if>"));
+        assertTrue(!formatted.contains("<?xml"));
+    }
 }
