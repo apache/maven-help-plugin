@@ -75,6 +75,14 @@ public class EvaluateMojo extends AbstractHelpMojo {
     // Mojo parameters
     // ----------------------------------------------------------------------
 
+    /**
+     * Skip evaluation and do not write an output file.
+     *
+     * @since 3.6.1
+     */
+    @Parameter(property = "maven.help.evaluate.skip", defaultValue = "false")
+    private boolean skip;
+
     // we need to hide the 'output' defined in AbstractHelpMojo to have a correct "since".
     /**
      * Optional parameter to write the output of this help in a given file, instead of writing to the console.
@@ -163,6 +171,11 @@ public class EvaluateMojo extends AbstractHelpMojo {
     /** {@inheritDoc} */
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
+        if (skip) {
+            getLog().info("Skipping expression evaluation");
+            return;
+        }
+
         if (expression == null && !settings.isInteractiveMode()) {
 
             getLog().error("Maven is configured to NOT interact with the user for input. "
