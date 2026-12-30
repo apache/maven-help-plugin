@@ -32,12 +32,15 @@ import org.apache.maven.api.plugin.testing.InjectMojo;
 import org.apache.maven.api.plugin.testing.MojoParameter;
 import org.apache.maven.api.plugin.testing.MojoTest;
 import org.apache.maven.execution.MavenSession;
+import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.project.MavenProject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
@@ -98,6 +101,19 @@ class ActiveProfilesMojoTest {
 
         String file = readOutput();
         assertTrue(file.contains("from-pom (source: org.apache.maven.test:test:1.0)"));
+    }
+
+    @Test
+    @InjectMojo(goal = "active-profiles")
+    void logsEachProfileOnItsOwnLine(ActiveProfilesMojo mojo) throws Exception {
+        when(project.getInjectedProfileIds())
+                .thenReturn(getProfiles(Collections.singletonList("from-settings"), Collections.emptyList()));
+        Log log = mock(Log.class);
+        mojo.setLog(log);
+
+        mojo.execute();
+
+        verify(log).info(" - from-settings (source: external)");
     }
 
     private Map<String, List<String>> getProfiles(List<String> externals, List<String> pom) {

@@ -84,7 +84,11 @@ public class ActiveProfilesMojo extends AbstractHelpMojo {
 
             getLog().info("Active profile report written to: " + output);
         } else {
-            getLog().info(message);
+            for (String line : message.toString().split("\\R")) {
+                if (!line.isEmpty()) {
+                    getLog().info(line);
+                }
+            }
         }
     }
 
