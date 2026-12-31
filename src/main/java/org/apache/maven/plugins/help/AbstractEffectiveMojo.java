@@ -54,7 +54,7 @@ public abstract class AbstractEffectiveMojo extends AbstractHelpMojo {
     private static final String COLON_PLACEHOLDER = "__MAVEN_HELP_PLUGIN_COLON__";
 
     private static final Pattern NAMESPACE_UNSAFE_ELEMENT =
-            Pattern.compile("(<\\/?)([A-Za-z_][A-Za-z0-9_.-]*(?::[A-Za-z0-9_.-]+)+)(\\s*/?>)");
+            Pattern.compile("(<\\/?)([A-Za-z_][A-Za-z0-9_.-]*(?::[A-Za-z0-9_.-]+)+)(?=\\s|/?>)");
 
     protected AbstractEffectiveMojo(ProjectBuilder projectBuilder, RepositorySystem repositorySystem) {
         super(projectBuilder, repositorySystem);
@@ -142,8 +142,7 @@ public abstract class AbstractEffectiveMojo extends AbstractHelpMojo {
         StringBuffer escaped = new StringBuffer();
         while (matcher.find()) {
             String elementName = matcher.group(2).replace(":", COLON_PLACEHOLDER);
-            matcher.appendReplacement(
-                    escaped, Matcher.quoteReplacement(matcher.group(1) + elementName + matcher.group(3)));
+            matcher.appendReplacement(escaped, Matcher.quoteReplacement(matcher.group(1) + elementName));
         }
         matcher.appendTail(escaped);
         return escaped.toString();
