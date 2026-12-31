@@ -71,6 +71,14 @@ class EvaluateMojoTest {
         return inputHandler;
     }
 
+    @Test
+    @InjectMojo(goal = "evaluate")
+    @MojoParameter(name = "skip", value = "true")
+    void testSkipEvaluation(EvaluateMojo mojo) throws Exception {
+        mojo.execute();
+        verify(inputHandler, never()).readLine();
+    }
+
     /**
      * Tests evaluation of an expression in interactive mode with a mock input handler.
      * @throws Exception in case of errors.
